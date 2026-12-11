@@ -13,6 +13,19 @@ It is built for the [Cortensor Hackathon #5](https://dorahacks.io/hackathon/2418
 
 ---
 
+## Demo (2:18, works muted)
+
+[![Quorum demo — 2:18](submission/demo-poster.png)](submission/demo.mp4)
+
+**[▶ Watch `submission/demo.mp4`](submission/demo.mp4)** ·
+[direct raw link](https://raw.githubusercontent.com/Hoya1203/cortensor-quorum-audit/main/submission/demo.mp4)
+
+1440×900 · H.264 High / yuv420p / faststart · 2:18 · English narration, EN + KO subtitle bar.
+Everything on screen is real: the terminal log, the run facts, the report tables and the receipt
+hashes come from the recorded run in this repository.
+
+---
+
 ## Why this exists
 
 Cortensor's premise is that inference comes from many independent miners and is validated

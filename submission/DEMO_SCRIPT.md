@@ -1,5 +1,11 @@
 # Demo script — 2:30
 
+> **Produced cut: `submission/demo.mp4` (2:18, 1440×900).** The recorded video follows this
+> storyboard: title → the nine miners' split → the real `audit --scripted` log → run facts →
+> dispute → recompute → report → miner cards → receipt tamper check → `pytest` → the six
+> OpenMinion findings → end card. Rendered with `scratch/demo/build.py` (stills + TTS + ffmpeg);
+> no screen in it is a mock-up.
+
 Goal: show **a real agent run** that answers a question no single model should be trusted
 with, and show the evidence it leaves behind.
 
@@ -21,7 +27,7 @@ commands instead of scrolling fast.
 ## B-roll to prepare (not in the 2:30 cut)
 
 * `python -m quorum doctor` — runtime version, config path.
-* `pytest -q` — 64 tests green in ~1 s.
+* `pytest -q` — 64 tests green in ~15 s.
 * One failed live run against the 0.5B model, showing the finding F1 message
   ("closure judgment unavailable; turn marked unverified") — use it only if you tell the
   audience it is the documented limitation.

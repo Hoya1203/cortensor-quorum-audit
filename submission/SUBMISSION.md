@@ -6,7 +6,7 @@
 | One-liner | No miner's answer is a fact until enough independent miners agree on it — or the answer is recomputed from the inputs. |
 | Repo | https://github.com/Hoya1203/cortensor-quorum-audit |
 | License | MIT |
-| Demo video (1–5 min) | _TODO: record per `DEMO_SCRIPT.md`, upload unlisted → public_ |
+| Demo video (1–5 min) | [`submission/demo.mp4`](demo.mp4) — 2:18, 1440×900, H.264 High/yuv420p/faststart, 14 MB · EN narration + EN/KO subtitle bar |
 | Category / tags | agentic · sdk · Platform technology · openai-compatible |
 | Provider used | `ollama` (local, credential-free). Portal/Gemma4 not used — no credentials. |
 | Participant | Hoya (@hoya1203), individual |
@@ -61,7 +61,7 @@ node_report_cards → seal_audit → publish_report`.
 
 ### Reproducibility
 
-* `pytest` — 64 tests, no network, no keys, < 1 s.
+* `pytest` — 64 tests, ~15 s, no network, no keys.
 * `python -m quorum replay` — full pipeline (probe → verdict → verify → receipt → report) in 0.1 s.
 * `python -m quorum audit --scripted` — the real OpenMinion runtime loop with a deterministic
   model double, including approval prompts.

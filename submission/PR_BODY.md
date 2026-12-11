@@ -7,7 +7,7 @@
 ## Quorum — no miner's answer is a fact until it is agreed on or recomputed
 
 **Repo:** https://github.com/Hoya1203/cortensor-quorum-audit (MIT)
-**Demo video:** _to be added (1–5 min)_ — see `submission/DEMO_SCRIPT.md`
+**Demo video:** [`submission/demo.mp4`](demo.mp4) (2:18, 1440×900, H.264, 14 MB) · [raw](https://raw.githubusercontent.com/Hoya1203/cortensor-quorum-audit/main/submission/demo.mp4) — poster `submission/demo-poster.png`, script `submission/DEMO_SCRIPT.md`
 
 ### What it is
 
@@ -40,7 +40,7 @@ node_report_cards → seal_audit → publish_report`.
 
 ### Reproducibility
 
-* `pip install -e ".[dev]"` then `pytest` — **64 tests**, < 1 s, no network, no keys.
+* `pip install -e ".[dev]"` then `pytest` — **64 tests**, ~15 s, no network, no keys.
 * `python -m quorum replay` — full pipeline in 0.1 s (no model).
 * `python -m quorum audit --scripted` — full **OpenMinion runtime** loop with a deterministic
   model double (approval prompts included).
