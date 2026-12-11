@@ -5,6 +5,7 @@
 | Project name | **Quorum — inference quorum auditor** |
 | One-liner | No miner's answer is a fact until enough independent miners agree on it — or the answer is recomputed from the inputs. |
 | Repo | https://github.com/Hoya1203/cortensor-quorum-audit |
+| DoraHacks Build | https://dorahacks.io/build/54213 (submitted 2026-12-12 02:59 KST, under review) |
 | License | MIT |
 | Demo video (1–5 min) | [`submission/demo.mp4`](demo.mp4) — 2:18, 1440×900, H.264 High/yuv420p/faststart, 14 MB · EN narration + EN/KO subtitle bar |
 | Category / tags | agentic · sdk · Platform technology · openai-compatible |
