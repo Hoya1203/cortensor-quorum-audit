@@ -1,0 +1,76 @@
+{
+  "title": "Cortensor inference quorum audit — 소액대출 계산 배터리",
+  "policy": {
+    "quorum_threshold": 0.6667,
+    "min_responders": 3,
+    "rel_tolerance": 0.005,
+    "abs_tolerance": 0.0
+  },
+  "tasks": [
+    {
+      "task_id": "T1-monthly-payment",
+      "label": "원리금균등 월 상환액",
+      "prompt": "대출 원금 3,000,000원, 연 12% (월 복리), 24개월 원리금균등 상환. 월 상환액은?",
+      "verifier": "loan_monthly_payment",
+      "args": {"principal": 3000000, "annual_rate_pct": 12, "months": 24},
+      "unit": "KRW",
+      "tolerance_rel": 0.005
+    },
+    {
+      "task_id": "T2-monthly-to-annual",
+      "label": "월 0.75% → 실효 연이율",
+      "prompt": "월 0.75% 복리 상품의 실효 연이율은?",
+      "verifier": "monthly_rate_to_effective_annual",
+      "args": {"monthly_rate_pct": 0.75},
+      "unit": "%",
+      "tolerance_rel": 0.005
+    },
+    {
+      "task_id": "T3-flat-loan-rate",
+      "label": "플랫 상환의 실효 연이율",
+      "prompt": "원금 1,200,000원을 36개월 동안 매월 40,000원씩 갚는 조건의 실효 연이율은?",
+      "verifier": "flat_loan_effective_annual",
+      "args": {"principal": 1200000, "monthly_payment": 40000, "months": 36},
+      "unit": "%",
+      "tolerance_rel": 0.01
+    },
+    {
+      "task_id": "T4-round-trip",
+      "label": "+20% 뒤 -20% 누적 수익률",
+      "prompt": "어떤 펀드가 한 달에 +20%, 다음 달에 -20%를 기록했다. 두 달 누적 수익률은?",
+      "verifier": "compounded_return",
+      "args": {"return_pcts": [20, -20]},
+      "unit": "%",
+      "tolerance_rel": 0.005
+    },
+    {
+      "task_id": "T5-remittance-fee",
+      "label": "3.5% 수수료 차감 후 수령액",
+      "prompt": "250,000원을 송금할 때 3.5% 수수료가 붙는다. 실제로 받는 금액은?",
+      "verifier": "net_after_fee",
+      "args": {"amount": 250000, "fee_pct": 3.5},
+      "unit": "KRW",
+      "tolerance_rel": 0.005
+    },
+    {
+      "task_id": "T6-statement-sum",
+      "label": "카드 명세 3건 합계",
+      "prompt": "카드 결제 내역 12,900원 + 4,500원 + 31,000원의 합계는?",
+      "verifier": "sum_amounts",
+      "args": {"amounts": [12900, 4500, 31000]},
+      "unit": "KRW",
+      "tolerance_rel": 0.002
+    }
+  ],
+  "nodes": [
+    {"node_id": "m1-alpha", "label": "alpha-01", "kind": "fixture", "profile": "honest"},
+    {"node_id": "m2-bravo", "label": "bravo-02", "kind": "fixture", "profile": "honest"},
+    {"node_id": "m3-charlie", "label": "charlie-03", "kind": "fixture", "profile": "honest"},
+    {"node_id": "m4-delta", "label": "delta-04", "kind": "fixture", "profile": "honest"},
+    {"node_id": "m5-rounder", "label": "echo-05", "kind": "fixture", "profile": "rounder"},
+    {"node_id": "m6-trunc", "label": "foxtrot-06", "kind": "fixture", "profile": "truncator", "flaky_every": 4},
+    {"node_id": "m7-units", "label": "golf-07", "kind": "fixture", "profile": "unit_error"},
+    {"node_id": "m8-slow", "label": "hotel-08", "kind": "fixture", "profile": "hallucinator", "extra_latency_ms": 1400},
+    {"node_id": "m9-refuse", "label": "india-09", "kind": "fixture", "profile": "refuser", "flaky_every": 6}
+  ]
+}

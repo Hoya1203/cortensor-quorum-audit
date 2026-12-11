@@ -1,0 +1,29 @@
+# local
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# model weights (download separately — see README)
+models/
+*.gguf
+
+# runtime state and scratch work
+.openminion/
+scratch/
+reports/
+tmp/
+
+# secrets
+.env
+*.env
+.env.*
+!.env.example
+.config/
+*.key

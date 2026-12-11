@@ -1,0 +1,37 @@
+{
+  "title": "Cortensor inference quorum audit — 2-task smoke battery",
+  "policy": {
+    "quorum_threshold": 0.6667,
+    "min_responders": 3,
+    "rel_tolerance": 0.005,
+    "abs_tolerance": 0.0
+  },
+  "tasks": [
+    {
+      "task_id": "T1-monthly-payment",
+      "label": "원리금균등 월 상환액",
+      "prompt": "대출 원금 3,000,000원, 연 12% (월 복리), 24개월 원리금균등 상환. 월 상환액은?",
+      "verifier": "loan_monthly_payment",
+      "args": {"principal": 3000000, "annual_rate_pct": 12, "months": 24},
+      "unit": "KRW",
+      "tolerance_rel": 0.005
+    },
+    {
+      "task_id": "T2-monthly-to-annual",
+      "label": "월 0.75% → 실효 연이율",
+      "prompt": "월 0.75% 복리 상품의 실효 연이율은?",
+      "verifier": "monthly_rate_to_effective_annual",
+      "args": {"monthly_rate_pct": 0.75},
+      "unit": "%",
+      "tolerance_rel": 0.005
+    }
+  ],
+  "nodes": [
+    {"node_id": "m1-alpha", "label": "alpha-01", "kind": "fixture", "profile": "honest"},
+    {"node_id": "m2-bravo", "label": "bravo-02", "kind": "fixture", "profile": "honest"},
+    {"node_id": "m3-charlie", "label": "charlie-03", "kind": "fixture", "profile": "honest"},
+    {"node_id": "m4-delta", "label": "delta-04", "kind": "fixture", "profile": "rounder"},
+    {"node_id": "m5-units", "label": "echo-05", "kind": "fixture", "profile": "unit_error"},
+    {"node_id": "m6-slow", "label": "foxtrot-06", "kind": "fixture", "profile": "hallucinator", "extra_latency_ms": 900}
+  ]
+}

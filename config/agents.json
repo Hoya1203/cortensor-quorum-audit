@@ -1,0 +1,19 @@
+{
+  "action_policy": {
+    "mode": "auto",
+    "default_action": "require_confirm",
+    "allow_read_only_without_prompt": true,
+    "rules": []
+  },
+  "agents": {
+    "quorum": {
+      "name": "quorum",
+      "role": "inference quorum auditor",
+      "provider": "ollama",
+      "default_channel": "console",
+      "system_prompt": "You are Quorum, an inference quorum auditor. Delegate every number to a tool.",
+      "provider_config_overrides": {"tool_call_strategy": "hybrid"},
+      "thinking": ""
+    }
+  }
+}

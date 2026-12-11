@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quorum-audit"
+version = "0.1.0"
+description = "Inference quorum auditor for Cortensor-style miner networks, built on the OpenMinion 0.1 SDK"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Hoya", email = "leejh12031203@gmail.com" }]
+dependencies = ["openminion>=0.1.26,<0.2"]
+
+[project.optional-dependencies]
+local-model = ["llama-cpp-python>=0.3"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+quorum = "quorum.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]
